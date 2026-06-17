@@ -1,0 +1,40 @@
+# Copy this file to terraform.tfvars for local runs.
+# In GitLab CI/CD, prefer masked variables named TF_VAR_<variable_name>.
+
+namespace = "neighborbuy"
+node_env  = "production"
+
+cors_origins = "https://neighborbuy.cssa366.jala.university,http://neighborbuy.cssa366.jala.university"
+
+backend_image_repository  = "registry.gitlab.com/jala-university1/cohort-2/es.cssa-366.ga.t1.26.m3/sb/x-force/backend"
+backend_image_tag         = "latest"
+backend_image_pull_policy = "Always"
+frontend_image_repository = "registry.gitlab.com/jala-university1/cohort-2/es.cssa-366.ga.t1.26.m3/sb/x-force/frontend"
+frontend_image_tag        = "latest"
+
+backend_service_type  = "ClusterIP"
+frontend_service_type = "ClusterIP"
+frontend_api_url      = "http://neighborbuy-backend:3000/api"
+grafana_hostname      = "grafana-neighborbuy.cssa366.jala.university"
+grafana_root_url      = "http://grafana-neighborbuy.cssa366.jala.university/"
+
+hpa_min_replicas             = 1
+hpa_max_replicas             = 5
+hpa_target_cpu_utilization   = 70
+backend_cpu_request          = "100m"
+backend_memory_request       = "128Mi"
+backend_cpu_limit            = "500m"
+backend_memory_limit         = "512Mi"
+frontend_cpu_request         = "50m"
+frontend_memory_request      = "64Mi"
+frontend_cpu_limit           = "250m"
+frontend_memory_limit        = "256Mi"
+enable_hpa                   = false
+otel_disabled                = true
+supabase_storage_bucket      = "NeighborBuy"
+
+database_url              = "<DB_URL>"
+supabase_url              = "<SUPABASE_URL>"
+supabase_anon_key         = "<SUPABASE_ANON_KEY>"
+supabase_service_role_key = "<SUPABASE_SERVICE_ROLE_KEY>"
+ably_api_key              = "<ABLY_API_KEY>"

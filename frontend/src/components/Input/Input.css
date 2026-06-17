@@ -1,0 +1,32 @@
+custom-input {
+    display: block;
+    width: 100%;
+}
+
+custom-input .form-label {
+    font-weight: 500;
+    color: var(--text-color, #4a5568);
+    margin-bottom: 0.5rem;
+}
+
+custom-input .form-control {
+    border-radius: var(--border-radius, 0.5rem);
+    border: 1px solid #cbd5e0;
+    transition: all 0.2s ease-in-out;
+}
+
+custom-input .form-control:focus {
+    border-color: var(--primary-color, #3b82f6);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3) !important;
+    outline: none;
+}
+
+custom-input .form-control.is-invalid {
+    border-color: #e53e3e;
+}
+
+custom-input .invalid-feedback {
+    color: #c53030;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}

@@ -1,0 +1,177 @@
+/* Card Container */
+custom-card {
+    display: block;
+    height: 100%;
+}
+
+custom-card .card {
+    border: 1px solid #e0e0e0;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+custom-card .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    border-color: #007bff;
+}
+
+/* Image Container with Fixed Aspect Ratio */
+custom-card .card-img-top {
+    width: 100%;
+    height: 250px;
+    object-fit: contain;
+    object-position: center;
+    background-color: #ffffff;
+    padding: 1rem;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* Card Body */
+custom-card .card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+/* Content Area */
+custom-card .card-body > div:first-child {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* Title */
+custom-card .card-title {
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #212529;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-clamp: 2;
+    line-height: 1.4;
+    min-height: 2.8rem;
+}
+
+/* Subtitle (Price) */
+custom-card .card-subtitle {
+    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #28a745;
+}
+
+/* Description */
+custom-card .card-text {
+    margin-bottom: 0;
+    color: #6c757d;
+    font-size: 0.9rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    line-clamp: 3;
+    line-height: 1.5;
+}
+
+/* Actions Container */
+custom-card .card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e9ecef;
+}
+
+custom-card .card-actions custom-button {
+    flex: 1;
+    max-width: 200px;
+}
+
+/* ===== RESPONSIVE STYLES ===== */
+
+/* Extra Small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+    custom-card .card-img-top {
+        height: 200px;
+        padding: 0.75rem;
+    }
+
+    custom-card .card-body {
+        padding: 1rem;
+    }
+
+    custom-card .card-title {
+        font-size: 1rem;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        min-height: 2.5rem;
+    }
+
+    custom-card .card-subtitle {
+        font-size: 1.1rem;
+        margin-bottom: 0.5rem;
+    }
+
+    custom-card .card-text {
+        font-size: 0.85rem;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+    }
+
+    custom-card .card-actions {
+        margin-top: 0.75rem;
+        padding-top: 0.75rem;
+    }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    custom-card .card-img-top {
+        height: 220px;
+    }
+
+    custom-card .card-title {
+        font-size: 1.05rem;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    custom-card .card-img-top {
+        height: 240px;
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    custom-card .card-img-top {
+        height: 260px;
+    }
+
+    custom-card .card-title {
+        font-size: 1.15rem;
+    }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    custom-card .card-img-top {
+        height: 280px;
+    }
+}

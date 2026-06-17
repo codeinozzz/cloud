@@ -1,0 +1,42 @@
+custom-button {
+    display: block;
+    width: 100%;
+}
+
+custom-button .btn {
+    width: 100%;
+}
+
+.btn {
+    border-radius: var(--border-radius, 0.5rem);
+    transition: all 0.2s ease-in-out;
+    font-weight: 500;
+    box-shadow: none !important;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+}
+
+.btn:focus {
+    outline: 2px solid var(--primary-color, #3b82f6);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3) !important;
+}
+
+.btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+custom-button[variant='dark'] .btn {
+    background-color: var(--dark-color, #1a202c);
+    color: white;
+    border-color: var(--dark-color, #1a202c);
+}
+
+custom-button[variant='dark'] .btn:hover {
+    background-color: #2d3748;
+    border-color: #2d3748;
+}

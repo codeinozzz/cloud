@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/name: neighborbuy-frontend
+    app.kubernetes.io/component: frontend
+  name: frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: neighborbuy-frontend
+      app.kubernetes.io/component: frontend
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: neighborbuy-frontend
+        app.kubernetes.io/component: frontend
+    spec:
+      containers:
+        - env:
+            - name: VITE_API_URL
+              value: http://localhost:30000/api
+            - name: VITE_OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://localhost:30081/v1/traces
+            - name: VITE_OTEL_SERVICE_NAME
+              value: neighborbuy-frontend
+          image: registry.gitlab.com/jala-university1/cohort-2/es.cssa-366.ga.t1.26.m3/sb/x-force/frontend:latest
+          imagePullPolicy: IfNotPresent
+          name: neighbor-client-frontend
+          ports:
+            - containerPort: 80
+              protocol: TCP
+      restartPolicy: Always

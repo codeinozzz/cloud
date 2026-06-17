@@ -1,0 +1,8 @@
+node_modules
+dist
+build
+coverage
+.git
+.gitlab-ci.yml
+junit.xml
+package-lock.json

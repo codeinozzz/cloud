@@ -1,0 +1,73 @@
+/* --- 1. IMPORT OF COMPONENTS AND VIEWS --- 
+ * Import of Reusable Components */
+@import url('/src/components/Button/Button.css');
+@import url('/src/components/Card/Card.css');
+@import url('/src/components/Header/Header.css');
+@import url('/src/components/Input/Input.css');
+@import url('/src/components/Spinner/Spinner.css');
+@import url('/src/components/Footer/Footer.css');
+
+/* Import of Specific Views */
+@import url('/src/views/Dashboard/Dashboard.css');
+@import url('/assets/css/components/_auth-modal.css');
+@import url('/src/views/Profile/ProfileView.css');
+@import url('/src/views/AdminDashboard/AdminDashboard.css');
+@import url('/src/views/ProductDetails/ProductDetailView.css');
+@import url('/src/views/Chat/ChatView.css');
+@import url('/src/views/Products/Products.css');
+@import url('/src/views/ExploreStores/ExploreStores.css');
+@import url('/src/views/StoreDetail/StoreDetail.css');
+@import url('./seasonal/christmas.css');
+
+/* --- 2. VARIABLES GLOBALES (THEME) --- */
+:root {
+    --bs-primary: #0d6efd;
+    --bs-secondary: #6c757d;
+    --bs-dark: #212529;
+    --bs-light: #f8f9fa;
+    --border-radius: 0.5rem;
+    --box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.1);
+    --transition: all 0.3s ease-in-out;
+}
+
+/* --- 3. BASIC STYLES AND GLOBAL RULES --- */
+body {
+    font-family: Arial, sans-serif !important;
+    color: var(--bs-dark);
+    background-color: #ffffff;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#app {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+main#router-view {
+    flex-grow: 1;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+}
+
+.hero-section h1 {
+    font-weight: 600;
+}
+
+p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+}

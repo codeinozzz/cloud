@@ -1,0 +1,38 @@
+# Dependencies
+node_modules
+npm-debug.log
+# Note: package-lock.json is needed for npm ci, so don't ignore it
+
+# Build outputs
+dist
+*.log
+
+# Docker files
+Dockerfile
+.dockerignore
+docker-compose*.yml
+
+# Version control
+.git
+.gitignore
+.gitlab-ci.yml
+
+# Documentation
+README.md
+*.md
+
+# Environment files
+.env*
+.env.local
+.env.*.local
+
+# IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+
+# OS files
+.DS_Store
+Thumbs.db

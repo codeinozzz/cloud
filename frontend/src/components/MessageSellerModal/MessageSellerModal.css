@@ -1,0 +1,192 @@
+/* src/components/MessageModal/MessageModal.css */
+
+.message-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1050;
+    animation: fadeIn 0.2s ease;
+}
+
+.message-modal-overlay.fade-out {
+    animation: fadeOut 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeOut {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+.message-modal {
+    background: white;
+    border-radius: 12px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.message-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    border-bottom: 1px solid #e9ecef;
+}
+
+.message-modal-header h3 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.message-modal-close {
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    cursor: pointer;
+    color: #6c757d;
+    padding: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+
+.message-modal-close:hover {
+    background-color: #f8f9fa;
+    color: #212529;
+}
+
+.message-modal-body {
+    padding: 1.5rem;
+}
+
+.predefined-messages {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.predefined-message-btn {
+    background: #f8f9fa;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    padding: 0.875rem 1rem;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.95rem;
+    color: #495057;
+}
+
+.predefined-message-btn:hover {
+    background: #e9ecef;
+    border-color: #dee2e6;
+}
+
+.predefined-message-btn.selected {
+    background: #e7f3ff;
+    border-color: var(--primary-color, #3b82f6);
+    color: var(--primary-color, #3b82f6);
+}
+
+.custom-message-section {
+    margin-top: 1.5rem;
+}
+
+.custom-message-section .form-label {
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.custom-message-section textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.message-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    border-top: 1px solid #e9ecef;
+}
+
+.message-modal-footer .btn {
+    padding: 0.625rem 1.5rem;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.message-modal-footer .btn-secondary {
+    background-color: #6c757d;
+    border: none;
+    color: white;
+}
+
+.message-modal-footer .btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+.message-modal-footer .btn-primary {
+    background-color: var(--primary-color, #3b82f6);
+    border: none;
+    color: white;
+}
+
+.message-modal-footer .btn-primary:hover {
+    background-color: var(--primary-color-dark, #2563eb);
+}
+
+@media (max-width: 576px) {
+    .message-modal {
+        width: 95%;
+        margin: 1rem;
+    }
+
+    .message-modal-header,
+    .message-modal-body,
+    .message-modal-footer {
+        padding: 1rem;
+    }
+
+    .predefined-message-btn {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+}

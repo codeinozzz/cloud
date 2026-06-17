@@ -1,0 +1,228 @@
+/* --- Styles for the Hero Section --- */
+.hero-section {
+    background: linear-gradient(135deg, var(--bs-light) 0%, #e9ecef 100%);
+    min-height: 400px;
+    display: flex;
+    align-items: center;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.hero-section h1 {
+    line-height: 1.2;
+}
+
+.hero-section .btn {
+    padding: 0.75rem 2rem;
+    font-weight: 500;
+}
+
+/* --- Styles for the Products Section --- */
+.products-section {
+    background-color: #ffffff;
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.products-section .row {
+    margin-left: -0.75rem;
+    margin-right: -0.75rem;
+}
+
+.products-section .row > [class*='col-'] {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+/* Product Cards Container */
+#products-container {
+    min-height: 400px;
+}
+
+#products-container > .col-12:only-child {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* --- Styles for the Features Section --- */
+.features-section {
+    background-color: var(--bs-light);
+    padding-top: 4rem;
+    padding-bottom: 4rem;
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+}
+
+/* --- Styles for the Pagination section --- */
+.pagination {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+.pagination .page-link {
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    color: #007bff;
+    padding: 0.5rem 0.75rem;
+    transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    color: #0056b3;
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+}
+
+.pagination .page-link:focus {
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #6c757d;
+    pointer-events: none;
+    background-color: #fff;
+    border-color: #dee2e6;
+}
+
+/* Pagination info text */
+#pagination-container .text-muted {
+    font-size: 0.875rem;
+}
+
+/* --- Specific Media Queries for the Dashboard Layout --- */
+
+/* Extra Small devices (portrait phones, less than 576px) */
+@media (max-width: 575.98px) {
+    .hero-section {
+        text-align: center;
+        min-height: 300px;
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .hero-section h1 {
+        font-size: 1.75rem;
+    }
+
+    .hero-section .btn {
+        width: 100%;
+        margin-bottom: 0.5rem;
+    }
+
+    .products-section {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+
+    .products-section h2 {
+        font-size: 1.75rem;
+    }
+
+    .products-section .row {
+        margin-left: -0.5rem;
+        margin-right: -0.5rem;
+    }
+
+    .products-section .row > [class*='col-'] {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .pagination .page-link {
+        padding: 0.375rem 0.5rem;
+        font-size: 0.875rem;
+    }
+
+    #pagination-container {
+        margin-top: 2rem !important;
+    }
+
+    .features-section {
+        padding-top: 2.5rem;
+        padding-bottom: 2.5rem;
+    }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .hero-section {
+        min-height: 350px;
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .hero-section h1 {
+        font-size: 2rem;
+    }
+
+    .products-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+
+    .products-section h2 {
+        font-size: 2rem;
+    }
+
+    .features-section {
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .hero-section {
+        text-align: center;
+        min-height: 380px;
+    }
+
+    .hero-section h1 {
+        font-size: 2.25rem;
+    }
+
+    .products-section h2 {
+        font-size: 2.25rem;
+    }
+}
+
+/* Large devices (desktops, 992px and up) */
+@media (min-width: 992px) {
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+
+    .products-section h2 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Extra large devices (large desktops, 1200px and up) */
+@media (min-width: 1200px) {
+    .products-section .container {
+        max-width: 1320px;
+    }
+}
+
+/* Ensure equal height cards in grid */
+@media (min-width: 768px) {
+    #products-container > [class*='col-'] {
+        display: flex;
+    }
+
+    #products-container > [class*='col-'] > custom-card {
+        width: 100%;
+    }
+}

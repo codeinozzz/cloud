@@ -1,0 +1,74 @@
+# NeighborBuy - Backend + Frontend + MongoDB
+
+networks:
+    app-network:
+        driver: bridge
+        name: neighborbuy-network
+
+volumes:
+    mongo-data:
+        driver: local
+
+services:
+    # MongoDB
+    mongodb:
+        image: mongo:8.0.8
+        container_name: neighborbuy-mongo
+        restart: unless-stopped
+        environment:
+            MONGO_INITDB_ROOT_USERNAME: admin
+            MONGO_INITDB_ROOT_PASSWORD: password
+            MONGO_INITDB_DATABASE: neighborDB
+        volumes:
+            - mongo-data:/data/db
+        healthcheck:
+            test: ['CMD', 'mongosh', '--eval', 'db.adminCommand({ ping: 1 })']
+            interval: 30s
+            timeout: 10s
+            retries: 3
+            start_period: 40s
+        networks:
+            - app-network
+
+    # Backend 
+    backend:
+        build:
+            context: ./backend
+            dockerfile: Dockerfile
+        container_name: neighborbuy-backend
+        restart: unless-stopped
+        env_file:
+            - ./backend/.env
+        ports:
+            - '3000:3000'
+        depends_on:
+            mongodb:
+                condition: service_healthy
+        healthcheck:
+            test: ['CMD', 'wget', '--quiet', '--tries=1', '--spider', 'http://localhost:3000/health']
+            interval: 30s
+            timeout: 5s
+            retries: 3
+            start_period: 30s
+        networks:
+            - app-network
+
+    # Frontend 
+    frontend:
+        build:
+            context: ./frontend
+            dockerfile: Dockerfile
+            args:
+                VITE_API_URL: http://localhost:3000
+        container_name: neighborbuy-frontend
+        restart: unless-stopped
+        environment:
+            - VITE_API_URL=http://localhost:3000
+        ports:
+            - '8081:80'
+        volumes:
+            - ./frontend/nginx/nginx-static.conf:/etc/nginx/nginx.conf:ro
+        depends_on:
+            - backend
+        networks:
+            - app-network

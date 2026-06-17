@@ -1,0 +1,24 @@
+.profile-container {
+    max-width: 800px;
+}
+.profile-card {
+    display: flex;
+    gap: 2rem;
+    padding: 2rem;
+    background-color: #f8f9fa;
+    border-radius: 0.75rem;
+}
+.profile-picture img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+.info-container {
+    flex-grow: 1;
+}
+.info-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}

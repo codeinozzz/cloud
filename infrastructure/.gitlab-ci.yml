@@ -1,0 +1,73 @@
+stages:
+  - validate
+  - plan
+  - apply
+
+image:
+  name: hashicorp/terraform:1.7.5
+  entrypoint: [""]
+
+variables:
+  TF_ROOT: terraform
+  TF_STATE_NAME: neighborbuy
+  TF_IN_AUTOMATION: "true"
+  KUBE_CONFIG_PATHS: $KUBECONFIG
+  KUBE_CTX: jala-university1/cohort-2/ES.CSSA-366.GA.T1.26.M3/platform-k8s-agent:platform-agent
+
+.terraform-init:
+  before_script:
+    - export TF_ADDRESS="${CI_API_V4_URL}/projects/${CI_PROJECT_ID}/terraform/state/${TF_STATE_NAME}"
+    - export TF_USERNAME="gitlab-ci-token"
+    - export TF_PASSWORD="${TF_STATE_TOKEN:-$CI_JOB_TOKEN}"
+    - export TF_HTTP_ADDRESS="${TF_ADDRESS}"
+    - export TF_HTTP_LOCK_ADDRESS="${TF_ADDRESS}/lock"
+    - export TF_HTTP_UNLOCK_ADDRESS="${TF_ADDRESS}/lock"
+    - export TF_HTTP_USERNAME="${TF_USERNAME}"
+    - export TF_HTTP_PASSWORD="${TF_PASSWORD}"
+    - export TF_HTTP_LOCK_METHOD="POST"
+    - export TF_HTTP_UNLOCK_METHOD="DELETE"
+    - export TF_HTTP_RETRY_WAIT_MIN="5"
+    - >-
+      terraform -chdir=${TF_ROOT} init -reconfigure
+      -backend-config="address=${TF_HTTP_ADDRESS}"
+      -backend-config="lock_address=${TF_HTTP_LOCK_ADDRESS}"
+      -backend-config="unlock_address=${TF_HTTP_UNLOCK_ADDRESS}"
+      -backend-config="username=${TF_HTTP_USERNAME}"
+      -backend-config="password=${TF_HTTP_PASSWORD}"
+      -backend-config="lock_method=${TF_HTTP_LOCK_METHOD}"
+      -backend-config="unlock_method=${TF_HTTP_UNLOCK_METHOD}"
+      -backend-config="retry_wait_min=${TF_HTTP_RETRY_WAIT_MIN}"
+
+terraform-validate:
+  stage: validate
+  extends: .terraform-init
+  script:
+    - terraform -chdir=${TF_ROOT} fmt -check
+    - terraform -chdir=${TF_ROOT} validate
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+terraform-plan:
+  stage: plan
+  extends: .terraform-init
+  script:
+    - terraform -chdir=${TF_ROOT} plan -input=false
+  rules:
+    - if: '$CI_PIPELINE_SOURCE == "merge_request_event"'
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+terraform-apply:
+  stage: apply
+  extends: .terraform-init
+  resource_group: terraform-neighborbuy
+  script:
+    - export TF_PASSWORD="${TF_STATE_TOKEN:-$CI_JOB_TOKEN}"
+    - export TF_HTTP_PASSWORD="${TF_PASSWORD}"
+    - terraform -chdir=${TF_ROOT} plan -input=false -out=tfapply.binary
+    - terraform -chdir=${TF_ROOT} apply -input=false -auto-approve tfapply.binary
+  environment:
+    name: neighborbuy
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+      when: manual

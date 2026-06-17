@@ -1,0 +1,16 @@
+**/.terraform/
+**/terraform.tfstate
+**/terraform.tfstate.*
+**/terraform.tfvars
+**/terraform.tfvars.json
+**/*.auto.tfvars
+**/*.auto.tfvars.json
+
+**/*.binary
+**/tfplan*
+
+crash.log
+crash.*.log
+env-configmap.yaml
+app-secret.yaml
+mongo-secret.yaml

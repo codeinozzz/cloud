@@ -1,0 +1,47 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - backend/env-configmap.yaml
+  - backend/app-secret.yaml
+  - backend/mongo-secret.yaml
+  - backend/mongo-data-persistentvolumeclaim.yaml
+  - backend/mongodb-service.yaml
+  - backend/mongodb-deployment.yaml
+  - backend/app-service.yaml
+  - backend/app-deployment.yaml
+  - frontend/frontend-service.yaml
+  - frontend/frontend-deployment.yaml
+  - observability/otel-collector-config.yaml
+  - observability/otel-collector-deployment.yaml
+  - observability/otel-collector-service.yaml
+  - observability/blackbox-config.yaml
+  - observability/blackbox-deployment.yaml
+  - observability/blackbox-service.yaml
+  - observability/loki-config.yaml
+  - observability/loki-deployment.yaml
+  - observability/loki-service.yaml
+  - observability/promtail-config.yaml
+  - observability/promtail-daemonset.yaml
+  - observability/grafana-datasources.yaml
+  - observability/grafana-dashboard-provider.yaml
+  - observability/grafana-deployment.yaml
+  - observability/grafana-service.yaml
+  - observability/kube-state-metrics-clusterrole.yaml
+  - observability/kube-state-metrics-serviceaccount.yaml
+  - observability/kube-state-metrics-clusterrolebinding.yaml
+  - observability/kube-state-metrics-deployment.yaml
+  - observability/kube-state-metrics-service.yaml
+  - observability/jaeger-deployment.yaml
+  - observability/jaeger-service.yaml
+  - observability/prometheus-config.yaml
+  - observability/prometheus-deployment.yaml
+  - observability/prometheus-service.yaml
+
+configMapGenerator:
+  - name: grafana-dashboard-neighborbuy
+    files:
+      - neighborbuy-overview.json=observability/dashboards/neighborbuy-overview.json
+
+generatorOptions:
+  disableNameSuffixHash: true

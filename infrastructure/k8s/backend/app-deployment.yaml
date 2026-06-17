@@ -1,0 +1,55 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/name: neighborbuy-backend
+    app.kubernetes.io/component: backend
+  name: app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: neighborbuy-backend
+      app.kubernetes.io/component: backend
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: neighborbuy-backend
+        app.kubernetes.io/component: backend
+    spec:
+      containers:
+        - envFrom:
+            - configMapRef:
+                name: env
+            - secretRef:
+                name: app-secret
+          env:
+            - name: OTEL_SERVICE_NAME
+              value: neighborbuy-backend
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: http://otel-collector:4318/v1/traces
+          image: registry.gitlab.com/jala-university1/cohort-2/es.cssa-366.ga.t1.26.m3/sb/x-force/backend:latest
+          imagePullPolicy: IfNotPresent
+          livenessProbe:
+            exec:
+              command:
+                - wget
+                - --quiet
+                - --tries=1
+                - --spider
+                - http://localhost:3000/health
+            failureThreshold: 3
+            initialDelaySeconds: 30
+            periodSeconds: 30
+            timeoutSeconds: 5
+          name: neibor-buy-backend
+          ports:
+            - containerPort: 3000
+              protocol: TCP
+          volumeMounts:
+            - mountPath: /app/logs
+              name: app-logs
+      volumes:
+        - emptyDir: {}
+          name: app-logs
+      restartPolicy: Always

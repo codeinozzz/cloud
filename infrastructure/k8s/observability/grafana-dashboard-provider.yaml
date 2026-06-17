@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: grafana-dashboard-provider
+  labels:
+    app.kubernetes.io/name: grafana
+    app.kubernetes.io/component: observability
+data:
+  provider.yaml: |
+    apiVersion: 1
+    providers:
+      - name: NeighborBuy
+        orgId: 1
+        folder: NeighborBuy
+        type: file
+        disableDeletion: false
+        editable: false
+        options:
+          path: /var/lib/grafana/dashboards/neighborbuy
